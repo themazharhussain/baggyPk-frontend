@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Leaf, Droplet, Wind, Mountain, Recycle } from 'lucide-react';
+import { Leaf, Droplet, Wind, Recycle } from 'lucide-react';
 
 export default function Sustainability() {
   return (
@@ -20,10 +20,9 @@ export default function Sustainability() {
           <div className="relative">
             <div className="aspect-square rounded-[4rem] overflow-hidden">
               <img 
-                src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=1000" 
-                alt="Nature and Sustainability" 
+                src="/images/scenes/botanical.svg"
+                alt="Illustration of jute plants growing in the sun"
                 className="w-full h-full object-cover"
-                referrerPolicy="no-referrer"
               />
             </div>
             <div className="absolute -bottom-10 -left-10 bg-white p-10 rounded-[2rem] shadow-2xl max-w-xs border border-earth-100 hidden md:block">
@@ -43,7 +42,7 @@ export default function Sustainability() {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             {[
               { icon: Leaf, title: "100% Organic", desc: "Crafted using non-GMO cotton and jute fibers." },
-              { icon: Droplet, title: "Water Saving", desc: "Our dying process uses 70% less water than industry standard." },
+              { icon: Droplet, title: "Water Saving", desc: "Our dyeing process uses 70% less water than industry standard." },
               { icon: Wind, title: "Carbon Neutral", desc: "Offsetting 100% of our global shipping emissions." },
               { icon: Recycle, title: "Circular Economy", desc: "Programs to repair or recycle your BaggyPK pieces." }
             ].map((item, idx) => (
@@ -60,14 +59,14 @@ export default function Sustainability() {
       <section className="py-24 bg-earth-100">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
            <div className="grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
-            <div className="order-2 md:order-1 flex grid grid-cols-2 gap-4">
+            <div className="order-2 md:order-1 grid grid-cols-2 gap-4">
               <div className="space-y-4">
-                <img src="https://images.unsplash.com/photo-1463171359979-330b66a3589b?auto=format&fit=crop&q=80&w=600" className="rounded-2xl" />
-                <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&q=80&w=600" className="rounded-2xl" />
+                <img src="/images/scenes/material-canvas.svg" alt="Untreated heavy canvas" loading="lazy" className="rounded-2xl aspect-square w-full object-cover" />
+                <img src="/images/scenes/material-jute.svg" alt="Natural jute weave" loading="lazy" className="rounded-2xl aspect-square w-full object-cover" />
               </div>
               <div className="space-y-4 mt-8">
-                <img src="https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&q=80&w=600" className="rounded-2xl" />
-                <img src="https://images.unsplash.com/photo-1605613304394-84117ad0b6b2?auto=format&fit=crop&q=80&w=600" className="rounded-2xl" />
+                <img src="/images/scenes/material-ink.svg" alt="Water-based inks" loading="lazy" className="rounded-2xl aspect-square w-full object-cover" />
+                <img src="/images/scenes/material-fibre.svg" alt="Raw jute fibre" loading="lazy" className="rounded-2xl aspect-square w-full object-cover" />
               </div>
             </div>
             <div className="order-1 md:order-2">

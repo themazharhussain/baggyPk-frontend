@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import React from 'react';
 import { motion } from 'motion/react';
 import { HelpCircle, ChevronDown } from 'lucide-react';
@@ -57,9 +58,9 @@ export default function FAQ() {
       <div className="mt-24 p-12 bg-earth-900 rounded-[3rem] text-center text-white">
         <h3 className="text-2xl font-serif font-bold mb-4">Still have questions?</h3>
         <p className="text-earth-400 mb-8 max-w-sm mx-auto">Our human support team is ready to assist you with bespoke requests or order updates.</p>
-        <a href="/contact" className="inline-block bg-white text-earth-900 px-8 py-4 rounded-full font-bold uppercase tracking-widest text-[10px] hover:bg-earth-200 transition-colors">
+        <Link to="/contact" className="inline-block bg-white text-earth-900 px-8 py-4 rounded-full font-bold uppercase tracking-widest text-[10px] hover:bg-earth-200 transition-colors">
           Contact Support
-        </a>
+        </Link>
       </div>
     </div>
   );

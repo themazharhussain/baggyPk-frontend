@@ -1,10 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowRight, Clock, User, Tag } from 'lucide-react';
+import { ArrowRight, Clock } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { BLOG_POSTS } from '../constants';
 
 export default function Blog() {
+  const [subscribed, setSubscribed] = useState(false);
+
   return (
     <div className="max-w-7xl mx-auto px-6 md:px-12 py-24">
       <motion.div
@@ -27,14 +29,15 @@ export default function Blog() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ delay: idx * 0.1 }}
             viewport={{ once: true }}
-            className="group cursor-pointer"
+            className="group"
           >
+            <Link to={`/blog/${post.id}`} className="block">
             <div className="relative aspect-[16/10] bg-earth-200 rounded-[2.5rem] overflow-hidden mb-8 border border-earth-900/5 shadow-sm">
               <img
                 src={post.image}
                 alt={post.title}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                referrerPolicy="no-referrer"
+                loading="lazy"
               />
               <div className="absolute top-6 left-6">
                 <span className="bg-white/90 backdrop-blur-md text-earth-900 text-[10px] font-bold uppercase tracking-widest px-4 py-2 rounded-full shadow-lg">
@@ -62,6 +65,7 @@ export default function Blog() {
                 Read Narrative <ArrowRight className="w-4 h-4" />
               </div>
             </div>
+            </Link>
           </motion.article>
         ))}
       </div>
@@ -73,16 +77,29 @@ export default function Blog() {
           <p className="text-sage-100 mb-12 max-w-lg mx-auto text-lg font-light leading-relaxed">
             Subscribe to receive our latest insights on sustainability and exclusive previews of new artisan collections.
           </p>
-          <form className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
-            <input 
+          {subscribed ? (
+            <p className="text-xl font-serif" role="status">Thank you for subscribing. Look out for our next letter.</p>
+          ) : (
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              setSubscribed(true);
+            }}
+            className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto"
+          >
+            <label htmlFor="newsletter-email" className="sr-only">Email address</label>
+            <input
+              id="newsletter-email"
+              required
               type="email" 
               placeholder="Your email address" 
               className="flex-grow bg-white/10 backdrop-blur-md border border-white/20 px-8 py-5 rounded-full placeholder:text-white/60 text-white outline-none focus:ring-2 focus:ring-white/30"
             />
-            <button className="bg-white text-sage-600 px-10 py-5 rounded-full font-bold uppercase tracking-widest text-[10px] hover:shadow-2xl transition-all shadow-xl shadow-sage-900/20 active:scale-95">
+            <button type="submit" className="bg-white text-sage-600 px-10 py-5 rounded-full font-bold uppercase tracking-widest text-[10px] hover:shadow-2xl transition-all shadow-xl shadow-sage-900/20 active:scale-95">
               Subscribe
             </button>
           </form>
+          )}
         </div>
       </div>
     </div>

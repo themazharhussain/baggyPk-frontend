@@ -3,26 +3,26 @@ import { motion } from 'motion/react';
 import { ArrowRight, Leaf, ShieldCheck, Globe, Star } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { PRODUCTS, TESTIMONIALS } from '../constants';
-import { cn } from '../lib/utils';
+import { formatPrice } from '../context/StoreContext';
 
 const CATEGORIES = [
-  { name: 'Tote Bags', image: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&q=80&w=800' },
-  { name: 'Canvas Bags', image: 'https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&q=80&w=800' },
-  { name: 'Jute Bags', image: 'https://images.unsplash.com/photo-1614179662397-224424beaf1e?auto=format&fit=crop&q=80&w=800' },
-  { name: 'Eco Packaging', image: 'https://images.unsplash.com/photo-1605613304394-84117ad0b6b2?auto=format&fit=crop&q=80&w=800' },
+  { name: 'Tote Bags', image: '/images/products/heritage-tote-alt.svg', blurb: 'Everyday canvas, built to last a decade.' },
+  { name: 'Canvas Bags', image: '/images/products/desert-bloom-alt.svg', blurb: 'Hand-embroidered pieces inspired by Sindh.' },
+  { name: 'Jute Bags', image: '/images/products/jute-carryall-alt.svg', blurb: 'Golden fibre, bamboo handles, zero plastic.' },
+  { name: 'Eco Packaging', image: '/images/products/eco-packaging-alt.svg', blurb: 'Compostable mailers and kraft gift sets.' },
 ];
 
 export default function Home() {
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
-      <section className="relative min-h-screen grid grid-cols-12 gap-0 overflow-hidden bg-earth-100 border-b border-earth-900/10">
-        <div className="col-span-12 lg:col-span-7 flex flex-col justify-center px-6 md:px-20 relative border-r border-earth-900/10 py-32 lg:py-0">
+      <section className="bg-earth-100 border-b border-earth-900/10">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center py-16 lg:py-20 lg:min-h-[calc(100vh-5rem)]">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="z-10"
+            className="lg:col-span-7"
           >
             <span className="text-[10px] uppercase tracking-[0.3em] font-bold text-sage-500 mb-6 block">
               Eco-Packaging Reimagined
@@ -33,7 +33,7 @@ export default function Home() {
             <p className="max-w-md text-lg text-earth-900/70 leading-relaxed mb-12 font-sans">
               Sustainable shopping bags and luxury packaging designed in Pakistan, distributed across the UAE and global markets. Where heritage meets modern utility.
             </p>
-            <div className="flex flex-wrap gap-6">
+            <div className="flex flex-wrap gap-4 md:gap-6">
               <Link
                 to="/shop"
                 className="bg-earth-900 text-white px-10 py-5 text-[12px] uppercase tracking-widest font-semibold rounded-full hover:bg-earth-800 transition-all shadow-xl shadow-earth-900/20"
@@ -47,61 +47,55 @@ export default function Home() {
                 Wholesale Inquiry
               </Link>
             </div>
+
+            <div className="hidden md:flex gap-12 mt-16 opacity-50">
+              <div className="flex flex-col">
+                <span className="text-[10px] uppercase tracking-widest font-bold">Capacity</span>
+                <span className="font-serif italic text-xl">12M Units / Yr</span>
+              </div>
+              <div className="flex flex-col">
+                <span className="text-[10px] uppercase tracking-widest font-bold">Reach</span>
+                <span className="font-serif italic text-xl">14 Countries</span>
+              </div>
+              <div className="flex flex-col">
+                <span className="text-[10px] uppercase tracking-widest font-bold">Studios</span>
+                <span className="font-serif italic text-xl">Lahore • Dubai • London</span>
+              </div>
+            </div>
           </motion.div>
 
-          <div className="absolute bottom-10 left-6 md:left-20 flex space-x-12 opacity-40 hidden md:flex">
-            <div className="flex flex-col">
-              <span className="text-[10px] uppercase tracking-widest font-bold">Capacity</span>
-              <span className="font-serif italic text-xl">12M Units / Yr</span>
-            </div>
-            <div className="flex flex-col">
-              <span className="text-[10px] uppercase tracking-widest font-bold">Reach</span>
-              <span className="font-serif italic text-xl">14 Countries</span>
-            </div>
-          </div>
-        </div>
-
-        <div className="col-span-12 lg:col-span-5 bg-earth-200 flex flex-col relative overflow-hidden">
-          <div className="flex-1 flex flex-col justify-center p-8 md:p-12 relative z-10">
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.9 }}
+          <div className="lg:col-span-5 flex flex-col gap-6">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.2, duration: 1 }}
-              className="aspect-[3/4] bg-earth-300 rounded-[60px] mb-8 overflow-hidden relative shadow-2xl group"
+              className="aspect-[4/5] max-h-[62vh] w-full bg-[#E6DCCC] rounded-[48px] overflow-hidden relative shadow-2xl group"
             >
-              <img
-                src="https://images.unsplash.com/photo-1597484662317-9bd773efdf58?auto=format&fit=crop&q=80&w=1200"
-                alt="Signature Carry"
-                className="absolute inset-0 w-full h-full object-cover mix-blend-multiply opacity-70 group-hover:scale-105 transition-transform duration-[2s]"
-              />
-              <div className="absolute inset-0 flex items-center justify-center p-12">
-                <div className="w-full h-full border border-earth-900/5 rounded-[40px] flex items-center justify-center backdrop-blur-[2px]">
-                  <div className="text-center">
-                    <span className="block text-sage-600 font-serif italic text-3xl mb-2">The Signature Tote</span>
-                    <span className="text-[10px] uppercase tracking-widest font-bold opacity-40 text-earth-900">Organic Canvas & Jute</span>
+              <Link to="/shop/1" aria-label="View The Heritage Tote" className="absolute inset-0">
+                <img
+                  src="/images/products/heritage-tote.svg"
+                  alt="The Heritage Tote in natural canvas with leather handles"
+                  className="absolute inset-0 w-full h-full object-cover scale-[0.82] -translate-y-[9%] group-hover:scale-[0.86] transition-transform duration-[2s]"
+                />
+                <div className="absolute bottom-8 left-8 right-8 flex items-end justify-between bg-white/60 backdrop-blur-md rounded-3xl px-6 py-4">
+                  <div>
+                    <span className="block text-earth-900 font-serif italic text-2xl">The Signature Tote</span>
+                    <span className="text-[10px] uppercase tracking-widest font-bold text-earth-900/50">Organic Canvas & Leather</span>
                   </div>
+                  <ArrowRight className="w-5 h-5 text-earth-900 group-hover:translate-x-1 transition-transform" />
                 </div>
-              </div>
+              </Link>
             </motion.div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-              <div className="p-8 bg-white/50 backdrop-blur-md rounded-[2.5rem] border border-white/50">
+            <div className="grid grid-cols-2 gap-4 md:gap-6">
+              <div className="p-6 md:p-8 bg-white/60 rounded-[2rem] border border-white/60">
                 <h3 className="font-serif italic text-xl mb-2 text-earth-900">B2B Solutions</h3>
-                <p className="text-[10px] leading-relaxed text-earth-900/60 uppercase tracking-widest font-bold">Corporate branding for international luxury retail chains.</p>
+                <p className="text-[10px] leading-relaxed text-earth-900/60 uppercase tracking-widest font-bold">Corporate branding for international retail chains.</p>
               </div>
-              <div className="p-8 bg-sage-500 text-white rounded-[2.5rem] shadow-xl shadow-sage-500/20">
+              <div className="p-6 md:p-8 bg-sage-500 text-white rounded-[2rem] shadow-xl shadow-sage-500/20">
                 <h3 className="font-serif italic text-xl mb-2">Impact First</h3>
-                <p className="text-[10px] leading-relaxed text-white/80 uppercase tracking-widest font-bold">100% Biodegradable. Zero single-use plastic waste.</p>
+                <p className="text-[10px] leading-relaxed text-white/80 uppercase tracking-widest font-bold">100% biodegradable. Zero single-use plastic.</p>
               </div>
-            </div>
-          </div>
-
-          <div className="h-24 border-t border-earth-900/10 flex items-center px-12 justify-between bg-white/30 backdrop-blur-sm">
-            <span className="text-[10px] uppercase tracking-widest font-bold text-earth-900/40 italic">Lahore • Dubai • London</span>
-            <div className="flex space-x-4">
-              <div className="w-2 h-2 rounded-full bg-earth-900/10"></div>
-              <div className="w-2 h-2 rounded-full bg-earth-900/10"></div>
-              <div className="w-2 h-2 rounded-full bg-earth-900"></div>
             </div>
           </div>
         </div>
@@ -154,19 +148,19 @@ export default function Home() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10 md:gap-8">
           {PRODUCTS.map((product, idx) => (
             <Link
               key={product.id}
               to={`/shop/${product.id}`}
               className="group cursor-pointer"
             >
-              <div className="relative aspect-[4/5] overflow-hidden bg-earth-200 rounded-2xl mb-6">
+              <div className="relative aspect-[4/5] overflow-hidden bg-earth-200 rounded-2xl mb-4 md:mb-6">
                 <img
                   src={product.images[0]}
                   alt={product.name}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  loading="lazy"
                 />
                 {product.isNew && (
                   <span className="absolute top-4 left-4 bg-white text-earth-900 text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full shadow-sm">
@@ -175,12 +169,12 @@ export default function Home() {
                 )}
                 <div className="absolute inset-0 bg-earth-900/10 opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
-              <div className="flex justify-between items-start">
+              <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-1">
                 <div>
                   <p className="text-[10px] uppercase tracking-widest text-earth-500 mb-1 font-bold">{product.category}</p>
-                  <h3 className="text-lg font-serif font-bold group-hover:text-sage-600 transition-colors">{product.name}</h3>
+                  <h3 className="text-lg font-serif font-bold leading-tight group-hover:text-sage-600 transition-colors">{product.name}</h3>
                 </div>
-                <p className="text-lg font-serif text-earth-900">Rs. {product.price.toLocaleString()}</p>
+                <p className="text-lg font-serif text-earth-900 whitespace-nowrap">{formatPrice(product.price)}</p>
               </div>
             </Link>
           ))}
@@ -192,22 +186,27 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <h2 className="text-4xl md:text-5xl font-serif font-bold mb-16 text-center">Browse by Purpose</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {CATEGORIES.map((cat, idx) => (
-              <div key={cat.name} className={cn("relative h-[400px] rounded-3xl overflow-hidden group cursor-pointer", idx % 3 === 0 ? "md:col-span-1" : "md:col-span-1")}>
+            {CATEGORIES.map((cat) => (
+              <Link
+                key={cat.name}
+                to={`/shop?category=${encodeURIComponent(cat.name)}`}
+                className="relative h-[320px] md:h-[400px] rounded-3xl overflow-hidden group"
+              >
                 <img
                   src={cat.image}
-                  alt={cat.name}
-                  className="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-1000"
-                  referrerPolicy="no-referrer"
+                  alt=""
+                  loading="lazy"
+                  className="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-1000"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-earth-900 via-transparent to-transparent opacity-80" />
-                <div className="absolute bottom-10 left-10">
-                  <h3 className="text-3xl font-serif font-bold mb-4">{cat.name}</h3>
-                  <div className="flex items-center gap-2 text-sage-400 font-bold uppercase tracking-widest text-xs group-hover:translate-x-2 transition-transform">
+                <div className="absolute inset-0 bg-gradient-to-t from-earth-900/90 via-earth-900/20 to-transparent" />
+                <div className="absolute bottom-8 left-8 right-8 md:bottom-10 md:left-10">
+                  <h3 className="text-3xl font-serif font-bold mb-2">{cat.name}</h3>
+                  <p className="text-sm text-earth-200 mb-4">{cat.blurb}</p>
+                  <div className="flex items-center gap-2 text-sage-200 font-bold uppercase tracking-widest text-xs group-hover:translate-x-2 transition-transform">
                     Explore Now <ArrowRight className="w-4 h-4" />
                   </div>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
@@ -261,7 +260,9 @@ export default function Home() {
                 </div>
                 <p className="text-xl font-serif leading-relaxed text-earth-800">"{t.content}"</p>
                 <div className="flex items-center gap-4 mt-auto">
-                  <img src={t.avatar} alt={t.name} className="w-12 h-12 rounded-full object-cover" />
+                  <span aria-hidden="true" className="w-12 h-12 rounded-full bg-sage-500 text-white font-serif text-lg flex items-center justify-center">
+                    {t.name.split(' ').map((n) => n[0]).join('')}
+                  </span>
                   <div>
                     <h4 className="font-bold text-earth-900">{t.name}</h4>
                     <p className="text-xs text-earth-500 uppercase tracking-widest">{t.role}</p>

@@ -19,6 +19,9 @@ import ShippingPolicy from './pages/ShippingPolicy';
 import Refunds from './pages/Refunds';
 import FAQ from './pages/FAQ';
 import Blog from './pages/Blog';
+import BlogPost from './pages/BlogPost';
+import NotFound from './pages/NotFound';
+import { StoreProvider } from './context/StoreContext';
 
 // Premium Admin Dashboard Placeholder
 const Admin = () => (
@@ -42,7 +45,7 @@ const Admin = () => (
         </div>
         <div className="flex justify-between items-center p-4 bg-earth-50 rounded-2xl border border-earth-100">
            <span className="text-xs font-bold uppercase tracking-widest text-earth-400">Order Queue</span>
-           <span className="text-sm font-medium text-sage-600 underline">24 Pending</span>
+           <span className="text-sm font-medium text-sage-600">24 Pending</span>
         </div>
       </div>
     </motion.div>
@@ -52,6 +55,7 @@ const Admin = () => (
 export default function App() {
   return (
     <Router>
+      <StoreProvider>
       <Layout>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -66,8 +70,11 @@ export default function App() {
           <Route path="/refunds" element={<Refunds />} />
           <Route path="/faq" element={<FAQ />} />
           <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:id" element={<BlogPost />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </Layout>
+      </StoreProvider>
     </Router>
   );
 }

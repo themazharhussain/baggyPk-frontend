@@ -17,21 +17,20 @@ export default function About() {
         </motion.div>
       </section>
 
-      <section className="relative h-[600px] w-full overflow-hidden">
+      <section className="relative h-[460px] md:h-[600px] w-full overflow-hidden">
         <img 
-          src="https://images.unsplash.com/photo-1590736704728-f472d5118576?auto=format&fit=crop&q=80&w=1920" 
-          alt="Artisan at work" 
+          src="/images/scenes/collection-wide.svg"
+          alt="The BaggyPK collection of jute, canvas and corporate bags"
           className="w-full h-full object-cover"
-          referrerPolicy="no-referrer"
         />
-        <div className="absolute inset-0 bg-earth-900/30 flex items-center justify-center p-6 text-center">
+        <div className="absolute inset-0 bg-earth-900/55 flex items-center justify-center p-6 text-center">
            <p className="text-3xl md:text-5xl font-serif text-white max-w-4xl tracking-tight leading-tight">
             "We believe that luxury should not cost the earth, and tradition should not be forgotten."
            </p>
         </div>
       </section>
 
-      <section className="py-24 max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 gap-24 items-center">
+      <section className="py-24 max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-24 items-center">
         <div>
           <h2 className="text-4xl font-serif font-bold mb-8">From Pakistan to the World.</h2>
           <div className="space-y-6 text-earth-700 leading-relaxed">
@@ -46,7 +45,7 @@ export default function About() {
         <div className="grid grid-cols-2 gap-6">
           <div className="space-y-6">
              <div className="aspect-[3/4] rounded-3xl overflow-hidden shadow-xl">
-               <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&q=80&w=600" className="w-full h-full object-cover" />
+               <img src="/images/products/heritage-tote.svg" alt="The Heritage Tote" loading="lazy" className="w-full h-full object-cover" />
              </div>
              <div className="bg-sage-600 p-8 rounded-3xl text-white">
                 <h4 className="text-3xl font-serif font-bold mb-2">2021</h4>
@@ -55,11 +54,11 @@ export default function About() {
           </div>
           <div className="space-y-6 pt-12">
              <div className="bg-earth-200 p-8 rounded-3xl text-earth-900 border border-earth-300">
-                <h4 className="text-3xl font-serif font-bold mb-2"> Lahore</h4>
+                <h4 className="text-3xl font-serif font-bold mb-2">Lahore</h4>
                 <p className="text-xs uppercase tracking-widest text-earth-500">Global Hub</p>
              </div>
              <div className="aspect-[3/4] rounded-3xl overflow-hidden shadow-xl">
-               <img src="https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&q=80&w=600" className="w-full h-full object-cover" />
+               <img src="/images/products/desert-bloom.svg" alt="The Desert Bloom canvas bag" loading="lazy" className="w-full h-full object-cover" />
              </div>
           </div>
         </div>

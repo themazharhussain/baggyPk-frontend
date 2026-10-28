@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000"><defs>
+  <radialGradient id="bg" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#EAEDE0"/><stop offset="1" stop-color="#CCD2B8"/></radialGradient>
+  <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".05"/></linearGradient>
+  <filter id="blur"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="soft"><feGaussianBlur stdDeviation="4"/></filter>
+  <pattern id="canvas" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 1.5h6M0 4.5h6" stroke="#000" stroke-opacity=".035" stroke-width="1"/><path d="M1.5 0v6M4.5 0v6" stroke="#fff" stroke-opacity=".05" stroke-width="1"/></pattern>
+  <pattern id="jute" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="none"/><path d="M0 3.5h14M0 10.5h14" stroke="#5b3d16" stroke-opacity=".28" stroke-width="3"/><path d="M3.5 0v14M10.5 0v14" stroke="#fff3d6" stroke-opacity=".18" stroke-width="3"/><path d="M0 0l14 14" stroke="#5b3d16" stroke-opacity=".08" stroke-width="1"/></pattern>
+  <linearGradient id="shadeBody" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".14"/></linearGradient>
+  <linearGradient id="shadeV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".10"/><stop offset=".12" stop-color="#000" stop-opacity="0"/><stop offset=".85" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".10"/></linearGradient></defs><rect width="800" height="1000" fill="url(#bg)"/><rect y="620" width="800" height="380" fill="url(#floor)"/><g transform="translate(-60 -90) scale(1.15)">
+  <ellipse cx="400" cy="808" rx="300" ry="26" fill="#3b2c1a" opacity=".25" filter="url(#blur)"/>
+  <!-- mailer envelope leaning -->
+  <g transform="rotate(-8 300 520)">
+    <rect x="150" y="300" width="300" height="400" rx="10" fill="#B98A5A"/><rect x="150" y="300" width="300" height="400" rx="10" fill="url(#canvas)"/>
+    <path d="M150 310 L300 430 L450 310" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="3"/>
+    <rect x="190" y="560" width="140" height="70" rx="4" fill="#F3EEE6" opacity=".75"/><path d="M205 585 H310 M205 605 H280" stroke="#9C8464" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <!-- tissue stack -->
+  <path d="M540 760 l 140 -40 l 0 -18 l -140 40 z" fill="#E9E1D3"/><path d="M540 742 l 140 -40 l 0 -14 l -140 40 z" fill="#F4EFE7"/><path d="M540 728 l 140 -40 l 0 -10 l -140 40 z" fill="#DCD2C1"/>
+  <!-- kraft box isometric -->
+  <g>
+    <path d="M300 640 L470 700 L470 810 L300 750 Z" fill="#C49A6C"/>
+    <path d="M470 700 L640 640 L640 750 L470 810 Z" fill="#A97E52"/>
+    <path d="M300 640 L470 580 L640 640 L470 700 Z" fill="#D7B285"/>
+    <path d="M300 640 L470 700 L640 640" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="2"/>
+    <path d="M300 640 L470 700 L470 810 L300 750 Z" fill="url(#canvas)"/>
+    <!-- twine -->
+    <path d="M385 610 L555 670 L555 780 M555 670 L385 730 L385 620" fill="none" stroke="#7A5A2E" stroke-width="4" opacity=".0"/>
+    <path d="M385 610 L555 670" stroke="#6E5230" stroke-width="5"/><path d="M555 610 L385 670" stroke="#6E5230" stroke-width="5"/>
+    <path d="M385 670 L385 780" stroke="#6E5230" stroke-width="5"/><path d="M555 670 L555 780" stroke="#5c4428" stroke-width="5"/>
+    <path d="M470 640 c -40 -40 -70 -10 -40 6 M470 640 c 40 -40 70 -10 40 6 M470 640 l -22 40 M470 640 l 26 36" fill="none" stroke="#6E5230" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="470" cy="640" r="7" fill="#5c4428"/>
+    <!-- leaf sticker -->
+    <circle cx="360" cy="715" r="20" fill="#F3EEE6"/><path d="M348 718 q 13 -9.1 26 0 q -13 9.1 -26 0z" fill="#5A5A40" transform="rotate(-30 348 718)"/>
+  </g>
+  <!-- small box -->
+  <path d="M180 760 L250 785 L250 830 L180 805 Z" fill="#C49A6C"/><path d="M250 785 L320 760 L320 805 L250 830 Z" fill="#A97E52"/><path d="M180 760 L250 735 L320 760 L250 785 Z" fill="#D7B285"/></g></svg>
